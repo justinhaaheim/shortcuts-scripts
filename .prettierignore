@@ -32,3 +32,6 @@ coverage
 
 # The sample script is kept as one exact line
 /src/hello.ts
+
+# justin-sdk baseline (appended)
+*.log
