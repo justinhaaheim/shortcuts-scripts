@@ -36,5 +36,5 @@
     "checkJs": true
   },
   "include": ["**/*.ts", "**/*.tsx"],
-  "exclude": ["eslint.config.cjs", "tmp", "src"]
+  "exclude": ["eslint.config.cjs", "tmp", "src", "scripts/script-globals.d.ts"]
 }

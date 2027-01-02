@@ -49,4 +49,18 @@ bun run signal     # type checks, ESLint and Prettier
 
 GitHub Actions runs `bun run signal` on every push and every pull request.
 
-`src/` is excluded from ESLint, because a top-level `return` crashes the shared ESLint rules, and from plain `tsc`.
+ESLint checks the scripts in `src/` as well. `input` can be anything, so say what you expect before you use it:
+
+<!-- prettier-ignore -->
+```ts
+const data = input as {name?: string} | null;
+return `Hello, ${data?.name ?? 'world'}`;
+```
+
+Two things are different there from the rest of the repository:
+
+- The `returns` part of the rule `no-misused-promises` is off, because it crashes ESLint on a top-level `return`.
+
+- `src/hello.ts` is left out by name. It is kept as one exact line. Leave out no other file: change the script.
+
+Plain `tsc` leaves out `src/`.
